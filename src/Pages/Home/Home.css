@@ -5,10 +5,12 @@
 
 .ourbrand {
     text-align: center;
+    margin: 0px;
+    margin-bottom: 20px;
 }
 
 .featuredprod {
-    padding-left: 40px;
+    text-align: center;
 }
 
 .blogs-container {
@@ -72,4 +74,52 @@
 
 .read-more-btn:hover {
     background-color: #005fa3;
+}
+
+.mark-enquiry {
+    background-color: #3065CB;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.enquiry {
+    width: 28%;
+}
+
+.enquiry ul {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 25px;
+}
+
+.enquiry ul li {
+    padding: 8px 10px;
+    color: white;
+    transition: all 0.4s ease;
+    transform: scale(0.80);
+    cursor: pointer;
+    border: 2px solid white;
+    border-radius: 10px;
+}
+
+.firstbanner {
+    padding: 0px 20px;
+}
+
+
+@media (max-width: 768px) {
+    .enquiry ul li {
+        font-size: 14px;
+    }
+
+    .enquiry ul {
+        width: 100%;
+        padding: 0px;
+    }
+
+    .headline-container {
+        padding: 16px 0px;
+    }
+
 }

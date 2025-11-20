@@ -6,10 +6,7 @@ const Breadcrumb = ({ breadcrumbData }) => {
         <nav className="breadcrumb">
             {breadcrumbData.map((item, index) => {
                 const isLast = index === breadcrumbData.length - 1;
-
-                // Special case for Home
                 const url = item.label.toLowerCase() === "home" ? "/" : `/${item.url}`;
-
                 return (
                     <span key={index} className="breadcrumb-item">
                         {!isLast ? (

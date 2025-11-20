@@ -11,7 +11,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <CartProvider>
       <LoaderProvider>
         <UserProvider>
-
           <App />
         </UserProvider>
       </LoaderProvider>

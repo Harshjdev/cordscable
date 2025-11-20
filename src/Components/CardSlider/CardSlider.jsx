@@ -4,61 +4,85 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./CardSlider.css";
-import { IoIosArrowBack } from "react-icons/io";
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
+// --- Default Arrows ---
+const DefaultNextArrow = ({ onClick }) => (
+    <div className="arrow default-next" onClick={onClick}>
+        <IoIosArrowForward className="arrowback" />
+    </div>
+);
 
-// Custom Arrow Components
-const NextArrow = (props) => {
-    const { onClick } = props;
-    return <div className="arrow next" onClick={onClick}><IoIosArrowForward /></div>;
-};
+const DefaultPrevArrow = ({ onClick }) => (
+    <div className="arrow default-prev" onClick={onClick}>
+        <IoIosArrowBack className="arrowback" />
+    </div>
+);
 
-const PrevArrow = (props) => {
-    const { onClick } = props;
-    return <div className="arrow prev" onClick={onClick}><IoIosArrowBack /></div>;
-};
+// --- Custom Arrows for Categories ---
+const CategoryNextArrow = ({ onClick }) => (
+    <div className="arrow next" onClick={onClick}>
+        <IoIosArrowForward />
+    </div>
+);
 
-const CardSlider = ({ items, renderItem, slidesToShow = 4, customResponsive = null }) => {
+const CategoryPrevArrow = ({ onClick }) => (
+    <div className="arrow prev" onClick={onClick}>
+        <IoIosArrowBack />
+    </div>
+);
+
+const CardSlider = ({
+    items,
+    renderItem,
+    desktopSlides = 6,
+    laptopSlides = 5,
+    tabletSlides = 4,
+    smallTabletSlides = 2,
+    mobileSlides = 2,
+    variant = "default",
+}) => {
     const settings = {
         dots: false,
-        infinite: items.length > slidesToShow + 1,
-        speed: 500,
-        slidesToShow,
+        infinite: items.length > desktopSlides,
+        speed: 300,
+        slidesToShow: desktopSlides,
         slidesToScroll: 1,
-        centerMode: items.length < slidesToShow, // enable centerMode if items < slidesToShow
+        centerMode: items.length < desktopSlides,
         centerPadding: "0px",
-        nextArrow: <NextArrow />,
-        prevArrow: <PrevArrow />,
-        responsive: customResponsive || [
+        nextArrow: variant === "categories" ? <CategoryNextArrow /> : <DefaultNextArrow />,
+        prevArrow: variant === "categories" ? <CategoryPrevArrow /> : <DefaultPrevArrow />,
+        swipeToSlide: true,
+        touchThreshold: 5,
+        responsive: [
             {
-                breakpoint: 1024,
-                settings: { slidesToShow: Math.min(slidesToShow, 2) }
+                breakpoint: 1200,
+                settings: { slidesToShow: laptopSlides },
             },
             {
-                breakpoint: 600,
-                settings: { slidesToShow: Math.min(slidesToShow, 1) }
+                breakpoint: 1024,
+                settings: { slidesToShow: tabletSlides },
+            },
+            {
+                breakpoint: 768,
+                settings: { slidesToShow: smallTabletSlides },
             },
             {
                 breakpoint: 480,
-                settings: { slidesToShow: Math.min(slidesToShow, 1) }
-            }
-        ]
+                settings: { slidesToShow: mobileSlides },
+            },
+        ],
     };
 
     return (
         <div className="card-slider">
             <Slider {...settings}>
                 {items.map((item) => (
-                    <div key={item.id || item._id}> {/* Replace with your actual unique ID */}
-                        {renderItem(item)}
-                    </div>
+                    <div key={item.id || item._id}>{renderItem(item)}</div>
                 ))}
-
             </Slider>
         </div>
     );
 };
-
 
 export default CardSlider;

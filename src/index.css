@@ -1,0 +1,16 @@
+.desktop-body {
+    max-width: 1680px;
+    /* locks layout at 1680px */
+    margin: 0 auto;
+    /* centers it */
+    width: 100%;
+    /* still responsive below 1680px */
+}
+
+@media (min-width: 1680px) {
+    .desktop-body {
+        width: 1680px;
+        /* fixed width after 1680px */
+        margin: 0 auto;
+    }
+}

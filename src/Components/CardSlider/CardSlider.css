@@ -1,13 +1,12 @@
-/* components/CardSlider/CardSlider.css */
 .card-slider {
     position: relative;
-    width: 90%;
+    width: 91%;
     margin: auto;
+    height: 100%;
+    padding-bottom: 20px;
 }
 
-.slick-slide>div {
-    padding: 0 10px;
-}
+
 
 .arrow {
     position: absolute;
@@ -32,12 +31,129 @@
 }
 
 
+.default-prev {
+    display: flex;
+    position: absolute;
+    width: 25px;
+    background-color: #fff;
+    height: 82px;
+    border-radius: 0px;
+    top: 41px;
+    bottom: 0;
+    margin: auto 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    color: rgb(141, 138, 138);
+    left: -2.3%;
+}
+
+.default-next {
+    display: flex;
+    position: absolute;
+    width: 25px;
+    background-color: #fff;
+    height: 82px;
+    border-radius: 0px;
+    top: 41px;
+    bottom: 0;
+    margin: auto 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    color: rgb(141, 138, 138);
+    right: -2.3%;
+}
+
 .prev {
-    color: black;
-    left: -3%;
+    display: flex;
+    position: absolute;
+    width: 25px;
+    height: 82px;
+    top: 41px;
+    bottom: 0;
+    margin: auto 0;
+    background: transparent;
+    border: none;
+    color: rgb(141, 138, 138);
+    box-shadow: none;
+    border-radius: 0;
+    left: -2.3%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 }
 
 .next {
-    color: black;
-    right: -3%;
+    display: flex;
+    position: absolute;
+    width: 25px;
+    height: 82px;
+    top: 41px;
+    bottom: 0;
+    margin: auto 0;
+    background: transparent;
+    border: none;
+    color: rgb(141, 138, 138);
+    box-shadow: none;
+    border-radius: 0;
+    right: -2.3%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.arrowback {
+    padding-top: 30px;
+}
+
+
+.card-slider .slick-list,
+.card-slider .slick-track,
+.card-slider .slick-slide {
+    height: 100% !important;
+    /* force slick to fill height */
+}
+
+.card-slider .slick-slide>div {
+    height: 100%;
+}
+
+.card-slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* crop + fill box */
+    display: block;
+}
+
+
+
+/* Very large desktops (≤1600px) */
+@media (max-width: 1600px) {}
+
+/* Large laptops (≤1366px) */
+@media (max-width: 1366px) {}
+
+/* Medium laptops (≤1200px) */
+@media (max-width: 1200px) {
+    /* styles for ≤1200px */
+}
+
+/* Tablets (≤1024px) */
+@media (max-width: 1024px) {
+    .prev {
+        color: black;
+        left: -3.3%;
+    }
+}
+
+/* Small tablets (≤768px) */
+@media (max-width: 768px) {
+
+    /* styles for ≤768px */
+    .arrow {
+        display: none;
+    }
+
+    .card-slider {
+        width: 95%;
+    }
+
 }

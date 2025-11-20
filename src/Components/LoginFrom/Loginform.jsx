@@ -3,11 +3,15 @@ import { toast } from "react-toastify";
 import { loginCustomer } from "../../store/Services/AllApi";
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "../../Context/UserContext";
+import { FaRegEye } from "react-icons/fa";
+import { FaRegEyeSlash } from "react-icons/fa";
+
 
 const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false); // ✅ New state
 
     const navigate = useNavigate();
     const { setUser, pendingCheckout, setPendingCheckout } = useContext(UserContext);
@@ -94,7 +98,7 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
 
                 } catch (cartError) {
                     console.error("Cart sync error:", cartError);
-                    toast.error(cartError.message || "Could not sync your cart.");
+                    // toast.error(cartError.message || "Could not sync your cart.");
                 }
 
                 if (pendingCheckout?.type === "buyNow") {
@@ -117,9 +121,6 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
         }
     };
 
-
-
-
     return (
         <div className="login-wrapper">
             <h2 className="login-title">Login</h2>
@@ -134,14 +135,33 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
                     required
                 />
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    className="login-input"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+                <div className="password-wrapper" style={{ position: "relative" }}>
+                    <input
+                        type={showPassword ? "text" : "password"} // ✅ Toggle type
+                        placeholder="Password"
+                        className="login-input"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                    />
+                    <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        style={{
+                            position: "absolute",
+                            right: "10px",
+                            top: "50%",
+                            transform: "translateY(-50%)",
+                            background: "none",
+                            border: "none",
+                            cursor: "pointer"
+                        }}
+                    >
+                        {showPassword ? <FaRegEye />
+                            : <FaRegEyeSlash />
+                        }
+                    </button>
+                </div>
 
                 <div className="login-options">
                     <label>
@@ -158,10 +178,10 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
             </form>
 
             <p className="register-text">
-                Don’t have an account?{" "}
-                <a href="#" onClick={onSwitchToRegister}>
+                <a href="#" onClick={onSwitchToRegister} className="register-button">
                     Register
                 </a>
+                Don’t have an account?{" "}
             </p>
         </div>
     );

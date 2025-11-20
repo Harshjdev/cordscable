@@ -70,7 +70,7 @@ export const CartProvider = ({ children }) => {
         cart_data: transformedCartData
       };
 
-      await fetch("https://cords.tranktechnologies.com/api/save-cart", {
+      await fetch("https://backend.thedealsmart.ae/api/save-cart", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -82,7 +82,7 @@ export const CartProvider = ({ children }) => {
 
     } catch (err) {
       console.error("Cart sync failed:", err);
-      toast.error("Could not sync your cart changes.");
+      // toast.error("Could not sync your cart changes.");
     }
   };
 

@@ -5,6 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { MdWindow } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
 const SubCategoryList = ({
   subcategories,
@@ -58,18 +59,21 @@ const SubCategoryList = ({
 const CategoryMenu = ({ categoryData, bannerData, subbanner, section }) => {
   const navigate = useNavigate();
 
+  // 1st-level category click
   const handleNavigate = (item) => {
-    const url = `/product?category_id=${item.id}&per_page=12`;
+    const url = `/product?category_id=${item.id}&per_page=25`;
     navigate(url);
   };
 
+  // 2nd-level category click
   const handleSubCategoryNavigate = (categoryId, subCategoryId) => {
-    const url = `/product?per_page=12&category_id=${categoryId}&sub_category_id=${subCategoryId}`;
+    const url = `/product?per_page=25&category_id=${categoryId}&sub_category_id=${subCategoryId}`;
     navigate(url);
   };
 
+  // 3rd-level category click
   const handleChildCategoryNavigate = (categoryId, subCategoryId, childCategoryId) => {
-    const url = `/product?per_page=12&category_id=${categoryId}&sub_category_id=${subCategoryId}&child_category_id=${childCategoryId}`;
+    const url = `/product?per_page=25&category_id=${categoryId}&sub_category_id=${subCategoryId}&child_category_id=${childCategoryId}`;
     navigate(url);
   };
 
@@ -82,6 +86,7 @@ const CategoryMenu = ({ categoryData, bannerData, subbanner, section }) => {
     autoplay: true,
     autoplaySpeed: 1000,
     pauseOnHover: true,
+    arrows: false
   };
 
 
@@ -90,7 +95,7 @@ const CategoryMenu = ({ categoryData, bannerData, subbanner, section }) => {
       <div className="maindiv flex">
         <div className="categorie-box">
           <ul>
-            {categoryData?.data?.slice(0, 9).map((item) => (
+            {categoryData?.data?.slice(0, 10).map((item) => (
               <li className="category-item" key={item.slug} onClick={() => handleNavigate(item)}>
                 <img src={item.image_url} alt={item.title} />
                 <p>{item.title}</p>
@@ -107,7 +112,6 @@ const CategoryMenu = ({ categoryData, bannerData, subbanner, section }) => {
                           {item.subcategories.map((sub) => (
                             <li key={sub.slug}>
                               <div className="submenu-item-wrapper">
-                                {/* This span handles clicks for 2nd-level categories */}
                                 <span onClick={(e) => {
                                   e.stopPropagation();
                                   handleSubCategoryNavigate(item.id, sub.id);
@@ -115,7 +119,6 @@ const CategoryMenu = ({ categoryData, bannerData, subbanner, section }) => {
                                   {sub.title}
                                 </span>
 
-                                {/* This renders the 3rd-level categories */}
                                 {sub.subcategories && sub.subcategories.length > 0 && (
                                   <SubCategoryList
                                     subcategories={sub.subcategories}
@@ -144,7 +147,7 @@ const CategoryMenu = ({ categoryData, bannerData, subbanner, section }) => {
 
             <li
               className="view-all-item"
-              onClick={() => navigate('/product?per_page=12')}
+              onClick={() => navigate('/product?per_page=15')}
             >
               <button>
                 <MdWindow className="viewicon" />
@@ -154,28 +157,29 @@ const CategoryMenu = ({ categoryData, bannerData, subbanner, section }) => {
           </ul>
         </div>
 
-        <div className='categorie-side'>
-          <div className='slidersec'>
-            <Slider {...settings}>
-              {bannerData?.data?.map((item, index) => (
-                <div key={index}>
-                  <img src={item.image_url} alt={`Slide ${index + 1}`} style={{ width: "100%", height: "auto" }} />
-                </div>
-              ))}
-            </Slider>
-          </div>
-          <div className="image-grid">
-            {subbanner?.data?.map((item, index) => (
-              <div key={index} className="grid-item">
-                <a href="#">
-                  <img src={item.image_url} alt={`Promotional image ${index + 1}`} />
-                </a>
+        {/* Slider Section */}
+        <div className='slidersec'>
+          <Slider {...settings}>
+            {bannerData?.data?.map((item, index) => (
+              <div key={index}>
+                <Link to={item.link}><img src={item.image_url} alt={`Slide ${index + 1}`} style={{ width: "100%", height: "auto" }} /></Link>
               </div>
             ))}
-          </div>
+          </Slider>
+        </div>
+        <div className="image-grid">
+          {subbanner?.data?.map((item, index) => (
+            <div key={index} className="grid-item">
+              <Link to={item.link}>
+                <img
+                  src={item.image_url}
+                  alt={item.title || `Promotional image ${index + 1}`}
+                />
+              </Link>
+            </div>
+          ))}
         </div>
       </div>
-
       <div className="promo">
         <div className="promo-cards-container">
           {section?.data?.map((item, index) => (

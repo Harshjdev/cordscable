@@ -2,12 +2,24 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    /* tight spacing */
-    padding: 16px;
+    padding: 5px;
+    position: relative;
+    overflow: hidden;
     border: 1px solid #ccc;
     border-radius: 10px;
     font-family: sans-serif;
     background: #fff;
+    width: 185px;
+    height: 260px;
+}
+
+
+.card:hover .image-wrapper {
+    width: 112px;
+}
+
+.card:hover .part2 {
+    padding: 0px;
 }
 
 .carticon {
@@ -20,6 +32,33 @@
     font-size: 24px;
     padding: 0px 2px;
 }
+
+.listval {
+    display: flex;
+    gap: 8px;
+}
+
+.listval p {
+    font-size: 12px;
+}
+
+.partnumber {
+    font-size: 12px;
+}
+
+.listvalcode {
+    font-size: 11px;
+}
+
+.carddiscount {
+    font-weight: bolder;
+    padding: 2px;
+    padding-left: 13px;
+    font-size: 15px;
+    color: #0b8d1d;
+}
+
+
 
 .buybtns {
     display: flex;
@@ -63,22 +102,23 @@
 }
 
 .title {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 12px;
     margin: 0;
 }
 
 .price {
     font-weight: bold;
-    color: green;
-    font-size: 16px;
+    color: #000000;
+    font-size: 18px;
+    padding: 0px 5px;
 }
 
 .original-price {
     text-decoration: line-through;
-    color: #CE0000;
+    color: #9c9c9c;
     font-size: 14px;
     font-weight: bold;
+    padding: 2px;
 }
 
 p {
@@ -87,24 +127,52 @@ p {
     line-height: 1.4;
 }
 
-.buynow {
+/* --- Action Buttons --- */
+.product-actions {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.3s ease-in-out;
+    background: #fff;
+    border-top: 1px solid #eee;
+    border-radius: 0 0 15px 15px;
+}
+
+
+
+
+.whatsapp {
+    font-size: 30px;
+}
+
+.cart {
+    font-size: 30px;
+}
+
+.enquirenow {
     display: flex;
     align-items: center;
-    margin-top: 10px;
-    padding: 8px 20px;
-    background-color: #3065CB;
-    color: white;
+    justify-content: space-between;
+    padding: 8px 2px;
+    color: #30cb45;
+    background: none;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-size: 12px;
-    width: 48%;
+    width: 15%;
 }
 
 .add-to-cart {
     display: flex;
     align-items: center;
-    margin-top: 10px;
     padding: 5px 4px;
     background-color: #ffffff;
     color: #3065CB;
@@ -113,7 +181,7 @@ p {
     justify-content: center;
     cursor: pointer;
     font-size: 12px;
-    width: 48%;
+    width: 75%;
 }
 
 .add-to-cart:hover {
@@ -121,15 +189,118 @@ p {
     color: white;
 }
 
+.part2 {
+    padding: 10px 0px;
+}
 
-/* Responsive */
-@media screen and (max-width:768px) {
+.pack-size {
+    display: flex;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #3065CB;
+    padding: 2px 5px;
+    color: white;
+    border-radius: 5px;
+}
+
+
+@media (min-width: 769px) {
+    .card:hover .product-actions {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1600px) {
     .card {
-        width: 90%;
+        width: 200px;
+    }
+}
+
+/* Large laptops (≤1366px) */
+@media (max-width: 1366px) {
+    .card {
+        width: 185px;
+    }
+}
+
+/* Medium laptops (≤1200px) */
+@media (max-width: 1200px) {
+    .card {
+        width: 150px;
+    }
+}
+
+/* Medium laptops (≤1200px) */
+@media (max-width: 1280px) {
+    .card {
+        width: 170px;
+        height: 275px;
+    }
+}
+
+@media (max-width: 1150px) {
+    .card {
+        width: 175px;
+    }
+}
+
+/* Tablets (≤1024px) */
+@media (max-width: 1024px) {
+    .card {
+        width: 180px;
+    }
+}
+
+/* Small tablets ≤768px */
+@media (max-width: 768px) {
+    .card {
+        width: 88%;
     }
 
     .image-wrapper {
         width: 150px;
         margin: 0px 80px;
+    }
+
+    .product-actions {
+        position: relative;
+        opacity: 1;
+        transform: translateY(0);
+        bottom: auto;
+        position: sticky;
+        left: auto;
+        width: 100%;
+        margin-top: 10px;
+        /* spacing below card */
+    }
+
+    .carddiscount {
+        padding-left: 0px;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-wrapper {
+        width: 112px;
+        margin: 0px 25px;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 87%;
+        height: 330px;
+    }
+
+    .part2 {
+        flex-grow: 1;
+    }
+
+    .product-actions {
+        position: static;
+        margin-top: auto;
     }
 }

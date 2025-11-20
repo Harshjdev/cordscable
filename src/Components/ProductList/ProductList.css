@@ -1,10 +1,10 @@
 .product-list {
     display: flex;
     flex-wrap: wrap;
-    padding: 20px 0px;
+    padding: 0px;
     justify-content: space-between;
 }
 
-.no-products{
+.no-products {
     margin: 0 40%;
 }

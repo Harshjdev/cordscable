@@ -39,8 +39,17 @@ export default function ReturnPolicy() {
 
     return (
         <div>
-            <Header tagsData={tagsData} categoryData={categoryData}/>
-            <Marquee headline={headline} seamless />
+            <Header tagsData={tagsData} categoryData={categoryData} />
+             <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
             <div className="container">
                 <div className="returnpolicy-page">
                     <div className="returnpolicy-content">

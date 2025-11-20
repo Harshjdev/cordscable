@@ -8,8 +8,6 @@ import { getUserAddress, editUserAddress } from "../../store/Services/AllApi";
 import { FaPhone } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
 
-
-
 const Checkout = () => {
     const { cartItems, subtotal, gstAmount, shipping, discount, finalTotal } = useCart();
     const navigate = useNavigate();
@@ -32,10 +30,8 @@ const Checkout = () => {
         }));
     };
 
-    // Either cartItems or buyNowProduct (only one shown)
     const productsToRender = isBuyNow ? [buyNowProduct] : cartItems;
 
-    // If "Buy Now", calculate everything separately
     const buyNowSubtotal = useMemo(() => {
         return buyNowProduct ? buyNowProduct.final_price * buyNowProduct.quantity : 0;
     }, [buyNowProduct]);
@@ -103,7 +99,7 @@ const Checkout = () => {
                 />
             )}
             <header className="checkout-header">
-                <div className="logo" onClick={handleLogoClick}>
+                <div className="checklogo" onClick={handleLogoClick}>
                     <img src={logo} alt="Stockyard Logo" />
                 </div>
             </header>

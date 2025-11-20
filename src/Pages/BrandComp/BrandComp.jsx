@@ -7,6 +7,7 @@ import CardSlider from "../../Components/CardSlider/CardSlider";
 import ProductCard from "../../Components/ProductCard/ProductCard";
 import { getheadline, mostUsedTags, cordsCategory } from "../../store/Services/AllApi";
 import "./BrandComp.css";
+import BrandMarquee from ".././../Components/BrandMarquee/BrandMarquee"
 
 const BrandComp = () => {
     const [searchParams] = useSearchParams();
@@ -88,8 +89,17 @@ const BrandComp = () => {
     return (
         <div className="brandpage">
             <Header tagsData={tagsData} categoryData={categoryData} />
-            <Marquee headline={headline} />
-            <div className="brand-page" style={{ padding: "2rem", margin: "0 auto" }}>
+            <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
+            <div className="brand-page" >
                 {brand.image_url && (
                     <img
                         src={brand.image_url}
@@ -102,12 +112,11 @@ const BrandComp = () => {
                 <div className="brand-content" dangerouslySetInnerHTML={{ __html: brand.offerings }} />
 
                 {brandProducts.length > 0 && (
-                    <div style={{ padding: "2rem" }}>
+                    <div>
                         <h2 style={{ marginBottom: "1rem" }}>Explore Products</h2>
                         <CardSlider
                             items={brandProducts}
                             renderItem={(product) => <ProductCard product={product} />}
-                            slidesToShow={4}
                         />
                         {brandName && (
                             <div className="view-more-btn">

@@ -91,7 +91,7 @@ const RegisterForm = ({ onSwitchToLogin }) => {
 
             <p className="register-text">
                 Already have an account?{" "}
-                <a href="#" onClick={onSwitchToLogin}>Login</a>
+                <a href="#" onClick={onSwitchToLogin} className="register-button">Login</a>
             </p>
         </>
     );

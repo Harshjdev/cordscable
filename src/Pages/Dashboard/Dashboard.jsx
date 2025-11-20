@@ -19,6 +19,8 @@ import UserProfile from "../../Components/UserProfile/Userprofile";
 import MyOrders from "../../Components/MyOrders/MyOrders";
 import AddressForm from "../../Components/AddressForm/AddressForm";
 import { NavLink, Outlet } from "react-router-dom";
+import BrandMarquee from "../../Components/BrandMarquee/BrandMarquee"
+
 
 
 
@@ -72,7 +74,16 @@ const Dashboard = () => {
     return (
         <div>
             <Header categoryData={categoryData} tagsData={tagsData} />
-            <Marquee headline={headline} />
+            <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
             <div className="dashboard-container">
                 <aside className="usersidebar">
                     <div className="profile-section">

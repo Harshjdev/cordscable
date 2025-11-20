@@ -9,9 +9,12 @@ import axios from 'axios'
 import "./Home.css"
 import { useState, useEffect } from 'react'
 import BlogCard from '../../Components/BlogCard/BlogCard'
-import { cordsCategory, mostUsedTags, catProduct, featureProduct, getbrands, fetchDataByTable, getheadline } from '../../store/Services/AllApi'
+import { cordsCategory, mostUsedTags, catProduct, featureProduct, getbrands, fetchDataByTable, getheadline, getclients } from '../../store/Services/AllApi'
 import CardSlider from '../../Components/CardSlider/CardSlider'
 import FullScreenLoader from '../../Components/FullScreenLoader/FullScreenLoader'
+import BrandMarquee from '../../Components/BrandMarquee/BrandMarquee'
+import TwoBanner from '../../Components/TwoBanner/Twobanner'
+import OneBanner from '../../Components/OneBanner/OneBanner'
 
 
 const Home = () => {
@@ -29,7 +32,8 @@ const Home = () => {
     const [thumbnail, setThumbnail] = useState(null);
     const [headline, setHeadline] = useState([]);
     const [loading, setLoading] = useState(false);
-
+    const [clientsData, setClientsData] = useState([]);
+    const [adBanner, setAdBanner] = useState([]);
 
     useEffect(() => {
         cordsCategory({ body: {} })
@@ -63,6 +67,14 @@ const Home = () => {
             .catch((error) => {
                 console.error("Error fetching cruise categories:", error);
             });
+        fetchDataByTable({ tableName: "ad_banner", body: {} })
+            .then((adbannerres) => {
+                console.log("adbanner", adbannerres);
+                setAdBanner(adbannerres);
+            })
+            .catch((error) => {
+                console.error("Error fetching cruise categories:", error);
+            });
         mostUsedTags({ body: {} })
             .then((tagsres) => {
                 console.log("tags", tagsres);
@@ -75,6 +87,14 @@ const Home = () => {
             .then((brandsres) => {
                 console.log("brands", brandsres);
                 setBrandsData(brandsres);
+            })
+            .catch((error) => {
+                console.error("Error fetching cruise categories:", error);
+            });
+        getclients({ body: {} })
+            .then((clientres) => {
+                console.log("clients", clientres);
+                setClientsData(clientres);
             })
             .catch((error) => {
                 console.error("Error fetching cruise categories:", error);
@@ -145,7 +165,7 @@ const Home = () => {
 
     useEffect(() => {
         if (selectedCategoryId) {
-            catProduct({ category_id: selectedCategoryId, take: "4", body: {} })
+            catProduct({ category_id: selectedCategoryId, take: "10", body: {} })
                 .then((res) => setCatProductData(res))
                 .catch((err) => console.error("Error fetching products:", err));
         }
@@ -154,6 +174,7 @@ const Home = () => {
     console.log("secData", sectionData)
     console.log("catpro", catProductData);
     console.log("feat", featProductData);
+    console.log("adbanner", adBanner);
 
     const clients = [
         { src: "https://cords.tranktechnologies.com/front/images/client/SPA-Instruments-Logo.png", alt: "Image 1" },
@@ -166,10 +187,22 @@ const Home = () => {
 
 
     return (
-        <div >
+        <div className='homediv'>
             <Header categoryData={categoryData} tagsData={tagsData} />
-            <Marquee headline={headline} seamless />
+            <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
             <CategoryMenu categoryData={categoryData} bannerData={bannerData} subbanner={subbannerData} section={sectionData} headline={headline} />
+            {adBanner.data?.[0]?.status !== 0 && (
+                <OneBanner adBanner={adBanner} startIndex={0} />
+            )}
             <ProductCategories
                 categoryData={categoryData}
                 onSelectCategory={(id) => setSelectedCategoryId(id)}
@@ -179,20 +212,27 @@ const Home = () => {
             ) : (
                 <ProductList catProductData={catProductData} />
             )}
-            <Tags tagsData={tagsData} enableShowMore={true} />
+            {adBanner.data?.[2]?.status !== 0 && (
+                <TwoBanner adBanner={adBanner} startIndex={2} />
+            )}
             <h1 className='featuredprod'>Featured Products</h1>
             <ProductList featProductData={featProductData} />
-            <h1 className='ourbrand'>Our Brands</h1>
+            <Tags tagsData={tagsData} enableShowMore={true} />
+
+            {adBanner.data?.[4]?.status !== 0 && (
+                <TwoBanner adBanner={adBanner} startIndex={4} />
+
+            )}
+            <h1 className='ourbrand'>Brands</h1>
             <Marquee brandsData={brandsData} seamless />
-            <h1 className='ourbrand'>Our Blogs</h1>
+            <h1 className='ourbrand'>CableCommunity</h1>
             <CardSlider
                 items={blogData}
                 renderItem={(item) => <BlogCard blog={item} />}
             />
-            <h1 className='ourbrand'>Our Clients</h1>
-            <p className='ourbrand'>Presently, we accomplish this through customized design and development, quality manufacturing and
-                reliable delivery of all types of LT range cables and household wires.</p>
-            <Marquee clients={clients} seamless />
+            <h1 className='ourbrand'>Customers</h1>
+            <Marquee clients={clientsData.data || []} seamless />
+            <br />
             <Footer />
         </div>
     )

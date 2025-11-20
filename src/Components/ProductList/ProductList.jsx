@@ -21,7 +21,10 @@ const ProductList = ({ catProductData, featProductData }) => {
             list2_value: prod.list2_value || "",
             part_number: prod.part_number || "",
             request_to_quote: prod.request_to_quote || "No", // ✅ Add this line
-            vendor_id: prod.vendor_id
+            vendor_id: prod.vendor_id,
+            item_code: prod.item_code,
+            selectedVariantInfo: prod.selectedVariantInfo,
+            packing_size: prod.packing_size
         }));
 
 

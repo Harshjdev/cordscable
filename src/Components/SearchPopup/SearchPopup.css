@@ -1,8 +1,8 @@
 .search-popup {
     position: absolute;
-    top: 100%;
+    top: 85%;
     left: 0;
-    width: 100%;
+    width: 96%;
     max-width: 800px;
     background: white;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -13,6 +13,44 @@
 
 .popup-section {
     margin-bottom: 20px;
+}
+
+.recent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.recent-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.recent ul {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.closesearch {
+    top: 13px;
+    right: 0;
+    position: absolute;
+    /* display: flex; */
+    background: none;
+    border: none;
+    cursor: pointer;
+    /* justify-content: end; */
+    font-size: 24px;
+    color: #e53935;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 14px;
 }
 
 .popup-section h4 {
@@ -32,11 +70,6 @@
     color: #333;
 }
 
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 10px;
-}
 
 .category-grid a {
     background: #f9f9f9;
@@ -66,6 +99,7 @@
     background-color: #f9f9f9;
     border-radius: 20px;
     padding: 6px 10px;
+    margin: 5px 3px;
     font-size: 14px;
     color: #333;
     width: fit-content;
@@ -132,11 +166,12 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
-    margin-top: 10px;
+    margin: 10px 0px;
 }
 
 .category-card {
     border-radius: 8px;
+    padding: 10px 0px;
     text-align: center;
     cursor: pointer;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -169,11 +204,37 @@
     text-overflow: ellipsis;
 }
 
+.viewallcat {
+    background: none;
+    color: #007bff;
+    border: none;
+    position: absolute;
+    right: 10px;
+}
+
+.recentlist {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+@media (max-width:1280px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0px;
+    }
+}
+
+@media (max-width:1366px) {
+    .category-grid {
+        gap: 6px;
+    }
+}
+
 @media (max-width: 768px) {
     .search-popup {
         position: absolute;
         top: 100%;
-        left: -20px;
+        left: -6px;
         width: 100%;
         max-width: 800px;
         background: white;

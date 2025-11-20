@@ -1,3 +1,7 @@
+/* ========================= */
+/* 🌐 BASE STYLES */
+/* ========================= */
+
 body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -17,7 +21,8 @@ ul {
 }
 
 .container {
-    width: 100%;
+    width: 95%;
+    margin: 0 auto;
 }
 
 .flex {
@@ -32,24 +37,24 @@ ul {
     justify-content: space-between;
 }
 
+/* ========================= */
+/* HEADER STRUCTURE */
+/* ========================= */
+
+.main-header {
+    padding: 8px 0;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 999;
+}
 
 .top-bar {
+    display: none;
     background-color: #E1EBFF;
     padding: 8px 0;
     font-size: 14px;
     border-bottom: 1px solid #e0e0e0;
-}
-
-.col-30 {
-    flex-basis: 30%;
-}
-
-.col-60 {
-    flex-basis: 60%;
-}
-
-.col-70 {
-    flex-basis: 70%;
 }
 
 .phone-link {
@@ -57,10 +62,10 @@ ul {
     align-items: center;
     gap: 8px;
     font-weight: 500;
+    color: #3065CB;
 }
 
 .topbar-menu ul {
-    cursor: pointer;
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -72,59 +77,57 @@ ul {
     color: #3065CB;
 }
 
-.topbar-menu a img {
-    width: 25px;
-}
-
 .topbar-menu a:hover {
     color: #007bff;
 }
 
-.social-icon {
-    vertical-align: middle;
-    height: 18px;
+.topbar-menu a img {
+    width: 25px;
 }
-
 
 .phoneinfo {
     margin-left: 20px;
-    color: #3065CB;
 }
 
 .socialinfo {
     margin-right: 20px;
 }
 
+/* ========================= */
+/* LOGO + MENU + CART */
+/* ========================= */
 
-.main-header {
-    padding: 15px 0;
-    background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-}
-
-
-.header-right {
-    width: 80%;
+.header_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
 }
 
 .logodiv {
-    width: 20%;
+    width: 19%;
 }
 
 .logo {
-    margin-left: 50px;
-    width: 200px;
+    width: 100%;
+    padding-top: 5px;
+    cursor: pointer;
 }
 
 .logo img {
     width: 100%;
 }
 
+.menu {
+    width: 38%;
+    display: flex;
+    align-items: center;
+}
 
 .menu ul {
     display: flex;
-    gap: 25px;
-    font-size: 14px;
+    gap: 15px;
+    font-size: 16px;
     font-weight: 500;
 }
 
@@ -132,26 +135,89 @@ ul {
     transition: color 0.2s;
 }
 
-.menu a:hover {
+.menu li:hover {
     color: #007bff;
+    cursor: pointer;
 }
 
+/* ========================= */
+/* SEARCH SECTION */
+/* ========================= */
 
+.search-wrapper {
+    position: relative;
+    width: 62%;
+}
+
+.searchfrom {
+    padding: 10px 8px;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #3065CB;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.searchcatbtn {
+    background-color: #3065CB;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 14px;
+    border-radius: 20px 0 0 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.searchbtn {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+
+.searchbtn button {
+    border: none;
+    background: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #000;
+}
+
+.searchinput {
+    width: 100%;
+}
+
+.searchinput input {
+    border: none;
+    outline: none;
+    padding: 10px 14px;
+    font-size: 15px;
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* ========================= */
+/* CART */
+/* ========================= */
 
 .cart {
     display: flex;
     align-items: center;
-    margin: 0px 20px;
+    margin: 0 5px;
     cursor: pointer;
+}
+
+.mobilecart {
+    display: none;
 }
 
 .cart-icon-wrapper {
     position: relative;
-}
-
-.cart-icon-wrapper img {
-    width: 24px;
-    height: 24px;
 }
 
 .cart-badge {
@@ -166,70 +232,19 @@ ul {
     font-weight: bold;
 }
 
-.cart-text {
-    margin-left: 5px;
-    font-size: 16px;
-    color: #4b0082;
-    /* Indigo or match your theme */
+.carticon {
+    font-size: 30px;
 }
 
-
-#filter_users {
-
-    border: none;
-    outline: none;
-    padding: 10px 25PC;
-    padding-left: 10px;
-    line-height: 1.5;
-    font-size: 16px;
-    border-radius: 30px;
-}
-
-
-
+/* ========================= */
+/* SIDEBAR (MOBILE MENU) */
+/* ========================= */
 
 .toggle {
     display: none;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.toggle span {
-    display: none;
-}
-
-.search-input-wrapper {
-    display: flex;
-    border: 1px solid #3065CB;
-    border-radius: 20px;
-}
-
-.searchbtn {
-    display: flex;
-    padding: 10px;
-
-}
-
-.searchbtn button {
-    border: none;
-    background: none;
-    font-size: 16px;
-}
-
-.menu {
-    margin-left: 35px;
-}
-
-.searchfrom {
-    padding: 10px 8px;
-}
-
-.toggle {
-    cursor: pointer;
-    display: flex;
     flex-direction: column;
     gap: 5px;
+    cursor: pointer;
 }
 
 .toggle span {
@@ -239,11 +254,10 @@ ul {
     border-radius: 2px;
 }
 
-/* Sidebar Styles */
 .mobile-sidebar {
     position: fixed;
     top: 0;
-    right: -360px;
+    right: -300px;
     width: 250px;
     height: 100%;
     background: #fff;
@@ -254,13 +268,16 @@ ul {
 }
 
 .mobile-sidebar.open {
-    left: 0;
+    right: 0;
 }
 
-.sidebar-menu {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-logo {
+    width: 120px;
 }
 
 .sidebar-menu li {
@@ -270,31 +287,31 @@ ul {
     cursor: pointer;
     transition: background 0.2s ease;
     border-bottom: 1px solid #e0e0e0;
-    /* Thin gray border */
 }
 
 .sidebar-menu li:last-child {
     border-bottom: none;
-    /* Remove border from last item */
 }
 
-.sidebar-menu a {
-    text-decoration: none;
-    font-weight: 600;
-    color: #333;
-    padding: 0px 10px;
-}
-
+.sidebar-menu a,
 .sidebar-menu span {
     text-decoration: none;
     font-weight: 600;
     color: #333;
-    padding: 0px 10px;
+    padding: 0 10px;
+}
+
+.header-right {
+    width: 79%;
+    display: flex;
+    justify-content: space-between;
 }
 
 
+/* ========================= */
+/* OVERLAY */
+/* ========================= */
 
-/* Overlay */
 .overlay {
     position: fixed;
     top: 0;
@@ -305,56 +322,160 @@ ul {
     z-index: 1000;
 }
 
-@media (max-width: 992px) {
+.catarr {
+    background: none;
+    border: none;
+    color: white;
+}
+
+/* ========================= */
+/* 📱 RESPONSIVE DESIGN LAYERS */
+/* ========================= */
+
+
+/* ---------- Tablets (768px–1024px) ---------- */
+@media (max-width: 1024px) {
+    .top-bar {
+        display: none;
+    }
+
+    .logodiv {
+        width: 15%;
+    }
+
     .menu {
         display: none;
+    }
 
+    .mobilecart {
+        display: flex;
     }
 
     .toggle {
         display: flex;
-
-    }
-
-    .toggle span {
-        display: block;
-    }
-
-    .topbar-menu {
-        display: none;
-
-    }
-
-    .col-30,
-    .col-70 {
-        flex-basis: 50%;
-        text-align: center;
-    }
-
-    .top-bar .space-between {
-        justify-content: center;
     }
 
     .header_top {
-        display: block;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
     }
 
-    #filter_users {
-
-        padding: 10px;
-
+    .search-input-wrapper {
+        width: 100%;
+        border-radius: 30px;
     }
 
-    .toggle span {
-        margin-left: 20px;
+    .searchinput input {
+        font-size: 15px;
+        padding: 8px 10px;
     }
 
     .cart {
-        margin-left: 0px;
+        margin: 0 10px;
+    }
+
+    .carticon {
+        font-size: 26px;
+    }
+
+    .mobile-sidebar {
+        width: 300px;
+    }
+
+    .sidebar-menu li {
+        font-size: 15px;
+    }
+
+
+}
+
+@media(max-width: 1260px) {
+    .logodiv {
+        width: 19%;
+    }
+
+    .search-wrapper {
+        width: 60%;
+    }
+
+    .menu ul {
+        font-size: 14px;
+    }
+
+
+    .mobile-sidebar {
+        right: -350px;
+    }
+}
+
+
+@media (max-width: 1150px) {
+    .search-wrapper {
+        width: 61%;
+    }
+
+    .menu ul {
+        font-size: 13px;
+    }
+}
+
+/* ---------- Mobile Landscape (481px–767px) ---------- */
+@media (max-width: 767px) {
+    .logodiv {
+        width: 50%;
     }
 
     .logo {
-        margin-left: 6px;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .header_top {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .search-input-wrapper {
+        width: 100%;
+    }
+
+    .searchcatbtn {
+        font-size: 13px;
+        padding: 14px;
+    }
+
+    .searchinput input {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .cart {
+        margin: 0 8px;
+    }
+
+    .carticon {
+        font-size: 24px;
+    }
+
+    .mobile-sidebar {
+        width: 260px;
+    }
+
+    .sidebar-menu li {
+        font-size: 14px;
+    }
+
+    .sidebar-icon {
+        font-size: 18px;
+    }
+
+    .header-right {
+        width: 100%;
+    }
+
+    .search-wrapper {
+        width: 80%;
     }
 
 }

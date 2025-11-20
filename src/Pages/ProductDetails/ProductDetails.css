@@ -38,8 +38,7 @@
 }
 
 .product-info-scrollable p {
-    font-size: 14px;
-    margin: 6px 0;
+    font-size: 12px;
 }
 
 .price-block {
@@ -81,8 +80,8 @@
 }
 
 .product-info-scrollable h2 {
-    font-size: 20px;
-    margin: 20px 0 10px;
+    font-size: 18px;
+    margin: 0px 10px;
 }
 
 .variant-summary-section {
@@ -148,6 +147,9 @@
     }
 
     .cart-section {
+        /* border-radius: 0px; */
+        margin: 0px;
+        /* background: white; */
         position: static;
         width: 90%;
     }
@@ -164,8 +166,12 @@
         padding: 10px 0px;
         z-index: 1000;
     }
-    .cart-content{
-        display:none;
+
+    .cart-content {
+        display: block;
+        margin: 8px 0px;
+        width: 88%;
+        border-radius: 16px;
     }
 
 

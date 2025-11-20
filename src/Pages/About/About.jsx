@@ -10,6 +10,7 @@ import mission from "../../assets/mission.png"
 import { useState, useEffect } from "react";
 import Marquee from "../../Components/Marquee/Marquee";
 import { cordsCategory, mostUsedTags, getheadline } from "../../store/Services/AllApi";
+import BrandMarquee from "../../Components/BrandMarquee/BrandMarquee"
 
 const About = () => {
     const [tagsData, setTagsData] = useState([]);
@@ -40,7 +41,16 @@ const About = () => {
     return (
         <div className="about-wrapper">
             <Header tagsData={tagsData} categoryData={categoryData} />
-            <Marquee headline={headline} />
+            <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
             <div className="about-banner">
                 <img src={banner} alt="About Banner" />
             </div>
@@ -48,17 +58,6 @@ const About = () => {
             <div className="about-intro">
                 <div className="about-container text-center">
                     <h1 className="about-title">About Cords</h1>
-                    <p className="about-description">
-                        Cords is in the business of providing cost-effective and quality
-                        solutions for various electrical connectivity requirements.<br /><br />
-                        Presently, we accomplish this through customized design and
-                        development, quality manufacturing and reliable delivery of all
-                        types of LT range cables and household wires.<br /><br />
-                        Cords was established in 1987 by a group of industry professionals
-                        with an objective of catering to a growing requirement for high
-                        quality customized cables. Over the years Cords has developed a wide
-                        range of specialized cables...
-                    </p>
                 </div>
             </div>
 

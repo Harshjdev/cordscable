@@ -21,6 +21,7 @@ import { UserContext } from "../../Context/UserContext";
 import { useContext } from "react";
 import { useLoader } from "../../Context/LoaderContext";
 import RequestQuoteModal from "../../Components/RequestQuoteModal/RequestQuoteModal";
+import BrandMarquee from "../../Components/BrandMarquee/BrandMarquee";
 
 const ProductDetails = () => {
     const location = useLocation();
@@ -137,7 +138,7 @@ const ProductDetails = () => {
                 .catch((err) => console.error("Error fetching product details:", err))
                 .finally(() => setLoading(false));
         }
-    }, [productId, vendorId]); // ✅ included vendorId dependency to refetch on change
+    }, [productId, vendorId]);
 
     useEffect(() => {
         if (productId) {
@@ -159,7 +160,16 @@ const ProductDetails = () => {
     return (
         <div>
             <Header tagsData={tagsData} categoryData={categoryData} />
-            <Marquee headline={headline} />
+            <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
             {breadcrumbData.length > 0 && <Breadcrumb breadcrumbData={breadcrumbData} />}
 
             <ProductGallery

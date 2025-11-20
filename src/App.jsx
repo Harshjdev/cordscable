@@ -32,7 +32,6 @@ const AppBody = () => {
     <>
       <ToastContainer position="top-right" autoClose={1000} />
       <FullScreenLoader />
-
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/product" element={<Product />} />
@@ -40,7 +39,7 @@ const AppBody = () => {
         <Route path="/about" element={<About />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
-        <Route path="/brand" element={<BrandComp />} />
+        <Route path="/brand/:slug" element={<BrandComp />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-condition" element={<TermsAndConditions />} />
         <Route path="/return-policy" element={<ReturnPolicy />} />
@@ -50,7 +49,6 @@ const AppBody = () => {
           <Route path="orders" element={<MyOrders />} />
           <Route path="address" element={<AddressForm />} />
         </Route>
-
       </Routes>
 
       {isLoginModalOpen && (
@@ -64,9 +62,9 @@ export default function App() {
   return (
     <UserProvider>
       <LoaderProvider>
-          <BrowserRouter>
-            <AppBody />
-          </BrowserRouter>
+        <BrowserRouter>
+          <AppBody />
+        </BrowserRouter>
       </LoaderProvider>
     </UserProvider>
   );
