@@ -37,6 +37,13 @@ export const allApi = {
       uri: "/brands",
     },
   },
+  getclients: {
+    v1: {
+      ...defaults.methods.GET,
+      ...defaults.versions.v1,
+      uri: "/client",
+    },
+  },
   fetchdatabytable: {
     v1: {
       ...defaults.methods.GET,

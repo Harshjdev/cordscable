@@ -19,6 +19,7 @@ import { AiOutlineInfoCircle } from "react-icons/ai";
 import LoginModal from "../../Components/Login/LoginModal";
 import { useContext } from "react";
 import { UserContext } from "../../Context/UserContext";
+import BrandMarquee from "../../Components/BrandMarquee/BrandMarquee";
 
 const Cart = () => {
     const {
@@ -143,6 +144,7 @@ const Cart = () => {
     }, [cartItems]);
 
 
+
     useEffect(() => {
         if (cartItems.length > 0) {
             const firstProductId = cartItems[0].id;
@@ -165,10 +167,21 @@ const Cart = () => {
         mostUsedTags({ body: {} }).then(setTagsData).catch(err => console.error(err));
     }, []);
 
+
+    console.log(cartItems, "cartitem")
     return (
         <div>
             <Header tagsData={tagsData} categoryData={categoryData} />
-            <Marquee headline={headline} />
+            <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
             {breadcrumbData.length > 0 && <Breadcrumb breadcrumbData={breadcrumbData} />}
 
             <div className="cart-layout">
@@ -245,19 +258,46 @@ const Cart = () => {
                                             />
                                         )}
 
-                                        <div className="quantity-wrapper">
-                                            <div className="qty-control">
-                                                <button onClick={() => updateQuantity(item.id, -1)}>-</button>
-                                                <input type="text" value={item.quantity} readOnly />
-                                                <button onClick={() => updateQuantity(item.id, 1)}>+</button>
+                                        {(item.packing_type?.toLowerCase() === "drum" || item.type === "drum") && item.drumData ? (
+                                            <div className="drum-cart-container">
+                                                <h4 className="drum-cart-title">Drum Breakdown</h4>
+
+                                                <div className="drum-cart-list">
+                                                    {item.drumData.breakdown.map((row, i) => (
+                                                        <div key={i} className="drum-cart-list-item">
+                                                            <p>
+                                                                <strong>Quantity:</strong> {row.quantity} |{" "}
+                                                                <strong>Size:</strong> {row.size} |{" "}
+                                                                <strong>Total:</strong> {item.drumData.total}
+                                                            </p>
+
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                                <button
+                                                    className="removecart-btn"
+                                                    onClick={() => removeFromCart(item.id)}
+                                                >
+                                                    Remove
+                                                </button>
                                             </div>
-                                            <button
-                                                className="removecart-btn"
-                                                onClick={() => removeFromCart(item.id)}
-                                            >
-                                                Remove
-                                            </button>
-                                        </div>
+                                        ) : (
+                                            <div className="quantity-wrapper">
+                                                <div className="qty-control">
+                                                    <button onClick={() => updateQuantity(item.id, -1)}>-</button>
+                                                    <input type="text" value={item.quantity} readOnly />
+                                                    <button onClick={() => updateQuantity(item.id, 1)}>+</button>
+                                                </div>
+                                                <button
+                                                    className="removecart-btn"
+                                                    onClick={() => removeFromCart(item.id)}
+                                                >
+                                                    Remove
+                                                </button>
+                                            </div>
+                                        )}
+
+
                                     </div>
                                 </div>
                             );

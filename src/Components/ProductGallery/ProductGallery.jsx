@@ -15,6 +15,7 @@ import { GiShoppingBag } from "react-icons/gi";
 import { HiNewspaper } from "react-icons/hi2";
 import { useLocation } from "react-router-dom";
 import Tags from "../Tags/Tags";
+import axios from "axios";
 import FullScreenLoader from "../FullScreenLoader/FullScreenLoader";
 
 // Helper functions for variant logic
@@ -67,6 +68,13 @@ const ProductGallery = ({ product,
     const [pincode, setPincode] = useState("");
     const [bestCourier, setBestCourier] = useState(null);
     const [deliveryError, setDeliveryError] = useState("");
+    const [mainValue, setMainValue] = useState("");
+    const [confirmed, setConfirmed] = useState(false);
+    const [rows, setRows] = useState([{ quantity: "", size: "" }]);
+    const [coords, setCoords] = useState({ lat: null, lng: null });
+    const [locLoading, setlocLoading] = useState(false);
+    const [apiResponse, setApiResponse] = useState(null);
+    const [destinationPincode, setDestinationPincode] = useState("");
 
     useEffect(() => {
         const searchParams = new URLSearchParams(location.search);
@@ -229,6 +237,7 @@ const ProductGallery = ({ product,
         }
     };
 
+
     const triggerVariantFetch = async (selection) => {
         const vendorId = product?.vendor_id || product?.vendorId;
 
@@ -257,6 +266,11 @@ const ProductGallery = ({ product,
         } finally {
             setLoading(false);
         }
+    };
+
+    const getVariantLabel = (code) => {
+        const variant = variantSummary.find((v) => v.code === code);
+        return variant?.name || code;
     };
 
 
@@ -288,14 +302,21 @@ const ProductGallery = ({ product,
 
     const handleMouseMove = (e) => {
         if (!imageRef.current) return;
+
         const bounds = imageRef.current.getBoundingClientRect();
         const x = e.clientX - bounds.left;
         const y = e.clientY - bounds.top;
-        const halfLens = 100;
-        const clampedX = Math.max(halfLens, Math.min(x, bounds.width - halfLens));
-        const clampedY = Math.max(halfLens, Math.min(y, bounds.height - halfLens));
+
+        const lensSize = 100;
+
+        // Clamp lens top-left corner position
+        const clampedX = Math.max(0, Math.min(x - lensSize / 2, bounds.width - lensSize));
+        const clampedY = Math.max(0, Math.min(y - lensSize / 2, bounds.height - lensSize));
+
         setLensPosition({ x: clampedX, y: clampedY });
     };
+
+
 
     const longDescription = specifications.find(spec => spec.column_name === "Long Description" && spec.title_code && spec.title_code.trim().toLowerCase() !== "n/a")?.title_code;
     const primaryVariantSelected = Object.keys(selectedOptions).some(k => getVariantType(k) === 'primary');
@@ -304,8 +325,99 @@ const ProductGallery = ({ product,
         return <FullScreenLoader />;
     }
 
+    const handleAddRow = () => {
+        setRows([...rows, { quantity: "", size: "" }]);
+    };
+    const handleRemoveRow = (index) => {
+        const updated = rows.filter((_, i) => i !== index);
+        if (updated.length === 0) {
+            setConfirmed(false);
+            setRows([{ quantity: "", size: "" }]);
+        } else {
+            setRows(updated);
+        }
+    };
+
+    const handleQuantChange = (index, field, value) => {
+        const updated = [...rows];
+        updated[index][field] = value;
+        setRows(updated);
+    };
+
+    const total = rows.reduce((sum, row) => {
+        const q = parseFloat(row.quantity) || 0;
+        const s = parseFloat(row.size) || 0;
+        return sum + q * s;
+    }, 0);
+
+    const isEqual = parseFloat(mainValue) === total;
+    const canAddMore = parseFloat(mainValue) > total;
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (!isEqual) {
+            toast.error("⚠️ Total does not match the entered main value!");
+            return;
+        }
+
+        if (displayedProduct?.packing_type == "drum") {
+            toast.error("This form only works for drum-type products!");
+            return;
+        }
+        const drumCartItem = {
+            ...product,
+            type: "drum",
+            drumData: {
+                mainValue,
+                total,
+                breakdown: rows.map((r) => ({
+                    quantity: Number(r.quantity),
+                    size: Number(r.size),
+                    subtotal: Number(r.quantity) * Number(r.size),
+                })),
+            },
+            quantity: 1,
+            display_name: `${product.name} (Drum - ${mainValue}L)`,
+        };
+        console.log(drumCartItem, "Drum Cart");
+        addToCart(drumCartItem);
+        toast.success("Drum product added to cart successfully!");
+        setConfirmed(false);
+        setRows([{ quantity: "", size: "" }]);
+        setMainValue("");
+    };
+
+
+    const handleGetLocationAndSend = async () => {
+        setApiResponse(null);
+        setlocLoading(true);
+
+        try {
+            const payload = {
+                origin_pincode: "110020",
+                destination_pincode: destinationPincode,
+                product_id: product.id,
+                vendor_id: product.vendor_id
+            };
+
+            const response = await axios.post(
+                "https://cords.tranktechnologies.com/api/distance",
+                payload
+            );
+
+            setApiResponse(response.data);
+        } catch (err) {
+            console.error("Error sending request:", err);
+        } finally {
+            setlocLoading(false);
+        }
+    };
+
+
+
     console.log("reqqq", requestToQuote)
-    console.log("display", displayedProduct?.drums)
+    console.log("display", displayedProduct?.packing_type)
     return (
         <div className="product-detail-parent">
             {loading && <FullScreenLoader />}
@@ -319,9 +431,16 @@ const ProductGallery = ({ product,
                     >
                         <img src={hoveredImage} alt="Main Preview" className="main-image" ref={imageRef} />
                         {isHovering && (
-                            <div className="lens" style={{ top: lensPosition.y - 100, left: lensPosition.x - 100 }}>
-                                <p className="pluslens">+</p>
+                            <div
+                                className="lens"
+                                style={{
+                                    left: `${lensPosition.x}px`,
+                                    top: `${lensPosition.y}px`,
+                                }}
+                            >
+                                <div className="pluslens">+</div>
                             </div>
+
                         )}
                     </div>
                     {isHovering && imageRef.current && (
@@ -331,7 +450,7 @@ const ProductGallery = ({ product,
                                 style={{
                                     backgroundImage: `url(${hoveredImage})`,
                                     backgroundPosition: `${(lensPosition.x / imageRef.current.offsetWidth) * 100}% ${(lensPosition.y / imageRef.current.offsetHeight) * 100}%`,
-                                    backgroundSize: `${imageRef.current.offsetWidth * 2}px ${imageRef.current.offsetHeight * 2}px`,
+                                    backgroundSize: `${imageRef.current.offsetWidth * 1.1}px ${imageRef.current.offsetHeight * 2}px`,
                                 }}
                             ></div>
                         </div>
@@ -384,7 +503,12 @@ const ProductGallery = ({ product,
                                         </>
                                     )}
                                 </div>
-                                <p className="note-text">(Exc. of all taxes) * Shipping charges may be applicable</p>
+                                <p className="vendor-link-line">
+                                    <strong>
+                                        {displayedProduct.vendor_name} offering @ ₹{displayedProduct.final_price} -Ready to Dispatch in {displayedProduct.delivery_days || 3} days
+                                    </strong>
+
+                                </p>
                                 {displayedProduct?.drums?.length > 0 && (
                                     <div className="variant-group">
                                         <label>Available Drums (in {displayedProduct.measurement_unit})</label>
@@ -399,8 +523,6 @@ const ProductGallery = ({ product,
                                 )}
                             </>
                         )}
-
-
 
 
                         {/* Variant summary section stays visible */}
@@ -444,7 +566,50 @@ const ProductGallery = ({ product,
                         </div>
                     </div>
 
+                    <div className="offer-block additional-shop">
+                        <h3 className="offer-title"><FaTags className="creditcardicon" />Additionaly you can shop here</h3>
+                        <div className="vendor-suggestion">
+                            {otherVendors.length > 0 &&
+                                otherVendors.map((vendor) => (
+                                    <div className="vendor-box" key={vendor.id}>
+                                        <div className="vendor-link-line">
+                                            <div className="vendor-name-sec">
+                                                <p className="vendorsecp"><strong>{vendor.vendor_name}</strong></p>
+                                                <p className="vendorsecp">
+                                                    @₹{vendor.vendor_value_with_margin} discount {vendor.vendor_percentage}% off
+                                                </p>
+                                                <p className="vendorsecp">
+                                                    <strong>Ready to Dispatch in {vendor.delivery_days || 3} days</strong>
+                                                </p>
+                                                <div className="drums-list">
+                                                    <button
+                                                        className="vendor-btn"
+                                                        onClick={(e) => {
+                                                            e.preventDefault();
+                                                            onVendorSelect(vendor.user_id);
+                                                        }}
+                                                    >
+                                                        Use Store
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            {vendor.drums && vendor.drums.length > 0 && (
+                                                <ul className="drum-ul">
+                                                    {vendor.drums.map((drum, index) => (
+                                                        <li className="drum-ul-li" key={drum.id || index}>
+                                                            {drum.remaining_size}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                        </div>
 
+
+
+                    </div>
                     <div className="offers-coupons-container">
                         <h2 className="section-title"><FaBox className="offerboxicon" />Offers and Coupons</h2>
                         <div className="offer-block green-offer">
@@ -452,36 +617,10 @@ const ProductGallery = ({ product,
                             <p className="offer-desc">Using UPI, EMI, Credit/Debit Card, Net Banking, Wallets on min. cart value of ₹10,000 in Urja Lite Ceiling Fans</p>
                         </div>
                         <div className="offer-block coupon-offer">
-                            <h3 className="offer-title"><FaTags />Coupons</h3>
+                            <h3 className="offer-title"><FaTags className="creditcardicon" />Coupons</h3>
                             <ul className="coupon-list"><li><code>Cords123</code> Flat ₹1000 OFF – Min cart ₹5000</li></ul>
                         </div>
-                        <div className="offer-block additional-shop">
-                            <h3 className="offer-title"><FaTags />Additionaly you can shop here</h3>
-                            <div className="vendor-suggestion">
-                                {otherVendors.length > 0 &&
-                                    otherVendors.map((vendor) => (
-                                        <div className="vendor-box" key={vendor.id}>
-                                            <p className="vendor-link-line">
-                                                <a
-                                                    href="#"
-                                                    className="vendor-link"
-                                                    onClick={(e) => {
-                                                        e.preventDefault();
-                                                        onVendorSelect(vendor.user_id);
-                                                    }}
-                                                >
-                                                    {vendor.vendor_name}
-                                                </a>{" "}
-                                                offering @ ₹{vendor.vendor_value_with_margin} –{" "}
-                                                <strong>Delivery in {vendor.delivery_days || 3} days</strong>
-                                            </p>
-                                        </div>
-                                    ))}
-                            </div>
 
-
-
-                        </div>
                     </div>
 
 
@@ -526,60 +665,242 @@ const ProductGallery = ({ product,
                 </div>
             </div>
 
-            <div className="cart-section">
-                {requestToQuote === "No" ? (
-                    <div className="cart-content">
-                        <p className="inclusive-price">₹{displayedProduct.final_price} (Exc. of all taxes)</p>
-                        <h2 className="final-price">
-                            ₹{displayedProduct.final_price} <span className="gst">+{displayedProduct.gst}% GST</span>
-                        </h2>
-                        <p className="mrp">
-                            MRP <del>₹{displayedProduct.price}</del> <span className="discount">{displayedProduct.discount}% OFF</span>
-                        </p>
+            {
+                displayedProduct?.packing_type !== "Drum" ?
+                    <div className="cart-section">
+                        {requestToQuote === "No" ? (
+                            <div className="cart-content">
+                                <p className="inclusive-price">₹{displayedProduct.final_price} (Exc. of all taxes)</p>
+                                <h2 className="final-price">
+                                    ₹{displayedProduct.final_price} <span className="gst">+{displayedProduct.gst}% GST</span>
+                                </h2>
 
-                        <div className="quantity-section">
-                            <div className="quantity-controls">
-                                <button onClick={() => setQuantity(prev => Math.max(1, prev - 1))}>-</button>
-                                <input type="text" value={quantity} readOnly />
-                                <button onClick={() => setQuantity(prev => prev + 1)}>+</button>
+
+                                <p className="mrp">
+                                    MRP <del>₹{displayedProduct.price}</del> <span className="discount">{displayedProduct.discount}% OFF</span>
+                                </p>
+                                <div className="selected-variants">
+                                    {Object.entries(selectedOptions).map(([code, value]) => (
+                                        <p key={code} style={{ marginBottom: "4px" }}>
+                                            <strong>{getVariantLabel(code)}:</strong> {value}
+                                        </p>
+                                    ))}
+                                </div>
+                                <div className="quantity-section">
+                                    <div className="quantity-controls">
+                                        <button onClick={() => setQuantity(prev => Math.max(1, prev - 1))}>-</button>
+                                        <input type="text" value={quantity} readOnly />
+                                        <button onClick={() => setQuantity(prev => prev + 1)}>+</button>
+                                    </div>
+                                </div>
+
+                                <button className="add-to-cart-btn" onClick={handleAddToCart}>🛒 ADD TO CART</button>
+                                <button className="buy-now-btn" onClick={handleBuyNow}>BUY NOW</button>
+                            </div>
+                        ) : (
+                            <div className="cart-content">
+                                <p className="quotetxt">
+                                    To receive a personalized quotation for this product please click on the <strong>"Request a Quote"</strong> button below.
+                                </p>
+                                <button className="add-to-cart-btn" onClick={openQuoteModal}>Request a Quote</button>
+                                <RequestQuoteModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+                            </div>
+                        )}
+                        <div className="delivery-section">
+                            <p className="deliveryhead">Delivery Date</p>
+                            <div className="delivery-details-box">
+                                <small className="service-check-msg">Click on the check button if delivery is available.</small>
+                                <div className="pincode-checker">
+                                    <input
+                                        type="text"
+                                        placeholder="Enter destination pincode"
+                                        value={destinationPincode}
+                                        onChange={(e) => setDestinationPincode(e.target.value)}
+                                        className="pincode-input"
+                                    />
+                                    <button
+                                        className="check-btn"
+                                        onClick={handleGetLocationAndSend}
+                                        disabled={!destinationPincode || locLoading}
+                                    >
+                                        {locLoading ? "Checking..." : "Check"}
+                                    </button>
+
+
+                                </div>
+                                <div className="delivery-info">
+                                    {apiResponse && (
+                                        <div className="delivery-estimate">
+                                            <p><i className="fas fa-clock"></i>Shipping Charges{" "}<strong>{apiResponse.fare} Rs</strong></p>
+                                            {apiResponse?.delivery_days != null && (
+                                                <p>
+                                                    <i className="fas fa-clock"></i>Delivery Days{" "}
+                                                    <strong>{apiResponse.delivery_days}</strong>
+                                                </p>
+                                            )}                                       </div>
+                                    )}
+                                </div>
                             </div>
                         </div>
+                    </div>
+                    :
+                    <div className="drum-cart-section" onSubmit={handleSubmit}>
+                        <div className="drum-cart-content">
+                            <div className="drum-price-sec">
+                                <p className="inclusive-price">₹{displayedProduct.final_price} (Exc. of all taxes)</p>
+                                <h2 className="final-price">
+                                    ₹{displayedProduct.final_price} <span className="gst">+{displayedProduct.gst}% GST</span>
+                                </h2>
+                                <p className="mrp">
+                                    MRP <del>₹{displayedProduct.price}</del> <span className="discount">{displayedProduct.discount}% OFF</span>
+                                </p>
+                            </div>
+                            <h4>Enter Preferred Size</h4>
+                            <div className="drum-input-row">
+                                <input
+                                    type="number"
+                                    placeholder="Enter value"
+                                    value={mainValue}
+                                    onChange={(e) => setMainValue(e.target.value)}
+                                    required
+                                />
+                                <button type="button" onClick={() => setConfirmed(true)}>
+                                    Confirm
+                                </button>
+                            </div>
+                        </div>
+                        {confirmed && (
+                            <div className="drum-table-container">
+                                <h4>Quantity & Size Table</h4>
+                                <table className="drum-table">
+                                    <thead>
+                                        <tr>
+                                            <th className="drum-th">Drum Qty</th>
+                                            <th className="drum-th">Drum Length</th>
+                                            <th className="drum-th">Total</th>
+                                            <th className="drum-th">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {rows.map((row, index) => (
+                                            <tr key={index}>
+                                                <td className="drum-td">
+                                                    <input
+                                                        type="number"
+                                                        value={row.quantity}
+                                                        onChange={(e) =>
+                                                            handleQuantChange(index, "quantity", e.target.value)
+                                                        }
+                                                        required
+                                                    />
+                                                </td>
+                                                <td className="drum-td">
+                                                    <input
+                                                        type="number"
+                                                        value={row.size}
+                                                        onChange={(e) =>
+                                                            handleQuantChange(index, "size", e.target.value)
+                                                        }
+                                                        required
+                                                    />
+                                                </td>
+                                                <td className="drum-td">
+                                                    {(row.quantity || 0) * (row.size || 0)}
+                                                </td>
+                                                <td className="drum-td">
+                                                    <button
+                                                        type="button"
+                                                        className="drum-remove-btn"
+                                                        onClick={() => handleRemoveRow(index)}
+                                                    >
+                                                        Remove
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
 
-                        <button className="add-to-cart-btn" onClick={handleAddToCart}>🛒 ADD TO CART</button>
-                        <button className="buy-now-btn" onClick={handleBuyNow}>BUY NOW</button>
-                    </div>
-                ) : (
-                    <div className="cart-content">
-                        <p className="quotetxt">
-                            To receive a personalized quotation for this product please click on the <strong>"Request a Quote"</strong> button below.
-                        </p>
-                        <button className="add-to-cart-btn" onClick={openQuoteModal}>Request a Quote</button>
-                        <RequestQuoteModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-                    </div>
-                )}
-                <div className="delivery-section">
-                    <p className="deliveryhead">Delivery Date</p>
-                    <div className="delivery-details-box">
-                        <label className="pincode-label">
-                            <i className="fas fa-map-marker-alt"></i>
-                            <input type="text" placeholder="Enter Delivery Pincode" value={pincode} onChange={(e) => setPincode(e.target.value)} className="pincode-input" />
-                            <button className="check-btn" onClick={checkDelivery}>CHECK</button>
-                        </label>
-                        <small className="service-check-msg">Enter your area’s pincode to check if delivery is available.</small>
-                        <div className="delivery-info">
-                            {deliveryError && (<p style={{ color: "red", marginBottom: "8px" }}>{deliveryError}</p>)}
-                            {bestCourier && (
-                                <div className="delivery-estimate">
-                                    <p><i className="fas fa-clock"></i> Estimated Delivery:{" "}<strong>{bestCourier.estimated_delivery}</strong></p>
-                                    <p><i className="fas fa-truck"></i> Courier:{" "}<strong>{bestCourier.courier_name}</strong></p>
-                                    <p><i className="fas fa-rupee-sign"></i> Shipping Cost: ₹<strong>{bestCourier.rate}</strong></p>
+                                <div className="drum-bottom-row">
+                                    {canAddMore && (
+                                        <button
+                                            type="button"
+                                            className="drum-add-row"
+                                            onClick={handleAddRow}
+                                        >
+                                            + Add Row
+                                        </button>
+                                    )}
+                                    <div className="drum-total-status">
+                                        <p>
+                                            Total: <span className="drum-total-value">{total}</span>
+                                        </p>
+                                        <p className={isEqual ? "drum-match" : "drum-mismatch"}>
+                                            {isEqual
+                                                ? "✅ Total matches main value"
+                                                : "⚠️ Total does not match"}
+                                        </p>
+                                    </div>
                                 </div>
-                            )}
+
+                                <div className="drum-submit-row">
+                                    <button
+                                        type="submit"
+                                        className="drum-submit-btn"
+                                        disabled={!isEqual || !mainValue}
+                                        onClick={
+                                            handleSubmit
+                                        }
+                                    >
+                                        🛒 Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                        <div className="drum-delivery-section">
+                            <p className="deliveryhead">Delivery Date</p>
+                            <div className="delivery-details-box">
+                                <small className="service-check-msg">Click on the check button if delivery is available.</small>
+                                <div className="pincode-checker">
+                                    <input
+                                        type="text"
+                                        placeholder="Enter destination pincode"
+                                        value={destinationPincode}
+                                        onChange={(e) => setDestinationPincode(e.target.value)}
+                                        className="pincode-input"
+                                    />
+                                    <button
+                                        className="check-btn"
+                                        onClick={handleGetLocationAndSend}
+                                        disabled={!destinationPincode || locLoading}
+                                    >
+                                        {locLoading ? "Checking..." : "Check"}
+                                    </button>
+
+
+                                </div>
+                                <div className="delivery-info">
+                                    {apiResponse && (
+                                        <div className="delivery-estimate">
+                                            <p><i className="fas fa-clock"></i>Shipping Charges{" "}<strong>{apiResponse.fare} Rs</strong></p>
+                                            {apiResponse?.delivery_days != null && (
+                                                <p>
+                                                    <i className="fas fa-clock"></i> Shipping Charges{" "}
+                                                    <strong>{apiResponse.delivery_days} Rs</strong>
+                                                </p>
+                                            )}
+                                            {
+                                                apiResponse.delivery_days &&
+                                                <p><i className="fas fa-clock"></i>Estimated Delivery Days{" "}<strong>{apiResponse.delivery_days}</strong></p>
+                                            }
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
+            }
+        </div >
     );
 };
 

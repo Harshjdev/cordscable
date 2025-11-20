@@ -39,8 +39,17 @@ const TermsAndConditions = () => {
 
     return (
         <div>
-            <Header  tagsData={tagsData} categoryData={categoryData}/>
-            <Marquee headline={headline} seamless />
+            <Header tagsData={tagsData} categoryData={categoryData} />
+             <div className="mark-enquiry">
+                <BrandMarquee headline={headline} seamless />
+                <div className="enquiry">
+                    <ul><li>Bulk Enquiry
+                    </li>
+                        <li>
+                            Vendor SignUp
+                        </li></ul>
+                </div>
+            </div>
             <div className="container">
                 <div className="stem-content">
                     <p className="stemhead">Terms and Conditions – Stem Factory Solutions Pvt. Ltd.’s User Agreement</p>

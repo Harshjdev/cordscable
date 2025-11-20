@@ -29,6 +29,11 @@ export const getbrands = ({ body }) =>
     uriEndPoint: allApi.getbrands.v1,
     body,
   });
+export const getclients = ({ body }) =>
+  callApi({
+    uriEndPoint: allApi.getclients.v1,
+    body,
+  });
 export const fetchDataByTable = ({ tableName, body }) =>
   callApi({
     uriEndPoint: allApi.fetchdatabytable.v1,
@@ -49,27 +54,28 @@ export const getProducts = ({
   search,
   brand_id,
   tag,
+  ...filters 
 }) => {
   const query: { [key: string]: any } = {
-    page, // ✅ ADD THIS LINE
+    page,
     per_page,
   };
 
-  // Always send category_id if present
-  if (category_id && category_id !== "null") {
-    query.category_id = category_id;
-  }
-
-  if (sub_category_id && sub_category_id !== "null") {
+  if (category_id && category_id !== "null") query.category_id = category_id;
+  if (sub_category_id && sub_category_id !== "null")
     query.sub_category_id = sub_category_id;
-  }
-  if (child_category_id && child_category_id !== "null") {
+  if (child_category_id && child_category_id !== "null")
     query.child_category_id = child_category_id;
-  }
-
   if (search) query.search = search;
   if (brand_id) query.brand_id = brand_id;
   if (tag) query.tag = tag;
+
+  // ✅ Merge dynamic filters (like filter[type_cable_gland]=SIBG)
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") {
+      query[key] = value;
+    }
+  });
 
   return callApi({
     uriEndPoint: allApi.getProducts.v1,
